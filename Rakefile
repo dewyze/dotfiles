@@ -1,6 +1,7 @@
 require_relative "lib/dotfile"
 require_relative "lib/app_config"
 require_relative "lib/claude_config"
+require_relative "lib/agent_skill"
 require_relative "lib/shell_config"
 require_relative "lib/git_config"
 
@@ -27,15 +28,18 @@ CONFIGS = [
   ClaudeConfig.new("CLAUDE.md"),
   ClaudeConfig.new("commands"),
   ClaudeConfig.new("skills"),
+  *AgentSkill.all,
 ].freeze
 
 task default: :install
 
-desc "Install configs, scripts, and plugins"
-task :install do
+desc "Symlink configs and scripts (no plugins)"
+task :sync do
   CONFIGS.each(&:install)
-  Rake::Task["plugins:install"].invoke
 end
+
+desc "Install configs, scripts, and plugins"
+task install: [:sync, "plugins:install"]
 
 desc "Uninstall configs and scripts"
 task :uninstall do

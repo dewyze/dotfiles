@@ -5,7 +5,8 @@ files. This repo is the "must have" set, packaged to install in one command.
 
 ## Install
 
-Run `rake` (or `rake install`) from inside the repository. Install works against
+Run `rake` (or `rake install`) from inside the repository. `rake sync` does the
+symlinking alone, without restoring vim plugins. Install works against
 your `~/` paths. It backs up anything it's about to clobber to a `.bak` file, but
 whatever questionable decisions you made before installing these are on you.
 
@@ -31,6 +32,9 @@ just a manifest listing what to install and how:
   `gitconfig`.
 - **`ClaudeConfig`** — symlinks into `~/.claude/` (`CLAUDE.md`, `commands/`,
   `skills/`) so Claude Code instructions and skills live in version control.
+- **`AgentSkill`** — symlinks each skill in `claude/skills/` into
+  `~/.agents/skills/` for Codex. Per-skill links leave room for Codex-only
+  skills there; rerun `rake sync` after adding a skill.
 - **`bin/`** installs as a whole-dir symlink (`~/.bin`), like `nvim/` —
   executables keep their mode via git, no per-file class needed.
 
