@@ -32,7 +32,7 @@ Guardrail: this spec fits one page. A second page is the ontology-bloat alarm.
 |---|---|---|
 | `\` + domain + verb | do something | small set of domain words; which-key menu on pause |
 | `g` | go somewhere known | definition, references, alternate, Rails files |
-| `[` / `]` | step through ordered things | functions, diagnostics, (someday) hunks |
+| `[` / `]` | step through ordered things | functions, diagnostics, changes |
 | `C-…` | system level | windows, tabs, panels, terminal — never content |
 | bare keys | too frequent for a prefix | native vim + a few earned squatters |
 
@@ -62,6 +62,7 @@ Leader domains — the whole list:
 | `\e` **explain** | `\ee` error float · `\ed` docs · `\es` let/subject state (ruby) | `K` stays bare for hover |
 | `\r` **refactor** (transforms) | `\rr` rename · `\ra` code action · `\rf` format · `\rw`/`\ru` wrap/unwrap ruby block · `\rt` test: `\rtlv` let → var | core `grn`/`gra` stay bound as freebies |
 | `\y` **yank** (to system clipboard) | `\yy` last yank (visual: selection) · `\yf` whole file · `\yn`/`\yN` path relative/absolute · `\yl` path:line (visual: range) · `\yg` git permalink | `'clipboard'` stays unset so ordinary edits never touch the pasteboard; these are the deliberate way across |
+| `\g` **git** | `\gdd` diff toggle: gutter markers, line and word highlighting together (starts off, applies across buffers) | |
 | `\p` **palette** | command palette (future) | singleton |
 
 g layer (jumps): `gd` `gD` `grr` references `gri` implementation `grt`
@@ -71,14 +72,15 @@ feature · native `gc`/`gcc` comment operator, `gS`/`gJ` splitjoin.
 
 Brackets: `]f`/`[f` (+`]m` aliases) functions · `]d`/`[d` diagnostics (core) ·
 `]t`/`[t` tabs (shadows core's ctags-match stepping — a pre-LSP system
-never used here) · `]b`/`[b` buffers, `]q`/`[q` quickfix (core freebies).
+never used here) · `]b`/`[b` buffers, `]q`/`[q` quickfix (core freebies) ·
+`]c`/`[c` changes (Gitsigns; native diff stepping in diff splits).
 
 BS layer (revert — take back to a known state): `BS r` reload file from
 disk. Normal-mode BS was a redundant `h`; `u` undoes a stray reload.
 
 C layer: `C-w` windows (incl. `C-w m` maximize) · `C-T s/n/t/,/q` tabs ·
 `C-s` **show namespace**: `C-s C-s` main drawer · `C-s C-f` reveal file ·
-`C-s C-q` quickfix · `C-s C-t` terminal split ·
+`C-s C-q` quickfix · `C-s C-t` terminal split · `C-s C-d` change diff preview ·
 `C-q` **plan namespace** (tada): `C-q C-q` plan pane · `C-q C-f` pick a plan ·
 in a plan, `C-q 1/2/3` fold to level, `C-q 0` show all, `C-q o/c` open/close
 topic, `C-q a` archived plans, `C-q A` archive selection (visual) or whole
@@ -114,10 +116,9 @@ never in this file.
 
 ## Dormant — reserved, not shipping yet
 
-`\g` git + `\gh` github: the only deliberately unshipped domain. Shape is
-decided — `\g` + noun + verb for local git (gitsigns/fugitive), `\gh…` for
-the GitHub wing (octo), PR review lives inside it. The reference map (for
-its mental model, never verbatim bindings):
+`\g` uses noun + verb for local Git; `\gdd` is the default diff action
+(toggle). `\gh…` remains reserved for the GitHub wing (octo), including
+PR review. The reference map (for its mental model, never verbatim bindings):
 https://github.com/Jitsusama/core.nix/blob/main/home-manager/neovim/KEYBINDINGS.md
 
 `\a` **ai**: reserved for AI/assistant tooling when it returns — the letter

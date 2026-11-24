@@ -20,6 +20,8 @@ return {
 			{ "<leader>r", group = "refactor" },
 			{ "<leader>rt", group = "refactor: test" },
 			{ "<leader>y", group = "yank" },
+			{ "<leader>g", group = "git" },
+			{ "<leader>gd", group = "git: diff" },
 			{ "gr", group = "go: lsp + rails" },
 			{ "<C-s>", group = "show" },
 			{ "<C-q>", group = "plan" },
