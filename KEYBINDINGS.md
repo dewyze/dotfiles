@@ -62,7 +62,7 @@ Leader domains — the whole list:
 | `\e` **explain** | `\ee` error float · `\ed` docs · `\es` let/subject state (ruby) | `K` stays bare for hover |
 | `\r` **refactor** (transforms) | `\rr` rename · `\ra` code action · `\rf` format · `\rw`/`\ru` wrap/unwrap ruby block · `\rt` test: `\rtlv` let → var | core `grn`/`gra` stay bound as freebies |
 | `\y` **yank** (to system clipboard) | `\yy` last yank (visual: selection) · `\yf` whole file · `\yn`/`\yN` path relative/absolute · `\yl` path:line (visual: range) · `\yg` git permalink | `'clipboard'` stays unset so ordinary edits never touch the pasteboard; these are the deliberate way across |
-| `\g` **git** | `\gdd` diff toggle: gutter markers, line and word highlighting together (starts off, applies across buffers) | |
+| `\g` **git** | `\gdd` diff toggle: gutter markers and word highlighting together (starts off, applies across buffers); `\gdm` diff against master toggle: compares to the merge base with `origin/master`, turning the diff on | |
 | `\p` **palette** | command palette (future) | singleton |
 
 g layer (jumps): `gd` `gD` `grr` references `gri` implementation `grt`

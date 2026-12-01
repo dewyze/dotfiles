@@ -1,9 +1,10 @@
 return {
   "lewis6991/gitsigns.nvim",
   version = "*",
-  cmd = "ToggleChanges",
+  cmd = { "ToggleChanges", "ToggleMasterBase" },
   keys = {
     { "<leader>gdd", "<cmd>ToggleChanges<cr>", desc = "git: diff toggle" },
+    { "<leader>gdm", "<cmd>ToggleMasterBase<cr>", desc = "git: diff against master toggle" },
   },
   event = { "BufReadPre", "BufNewFile" },
   opts = {
@@ -39,5 +40,18 @@ return {
       local enabled = gitsigns.toggle_signs()
       gitsigns.toggle_word_diff(enabled)
     end, { desc = "Toggle Git change highlighting" })
+
+    -- The merge base, so the diff matches what the PR shows on GitHub.
+    local master_base = "origin/master...HEAD"
+
+    vim.api.nvim_create_user_command("ToggleMasterBase", function()
+      if require("gitsigns.config").config.base == master_base then
+        gitsigns.reset_base(true)
+      else
+        gitsigns.change_base(master_base, true)
+        gitsigns.toggle_signs(true)
+        gitsigns.toggle_word_diff(true)
+      end
+    end, { desc = "Toggle diffing against master" })
   end,
 }
